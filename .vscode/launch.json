@@ -1,0 +1,38 @@
+{
+  // Use IntelliSense para saber los atributos posibles.
+  // Mantenga el puntero para ver las descripciones de los existentes atributos.
+  // Para más información, visite: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C: compilar archivo activo",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "/usr/bin/gcc",
+      "args": [
+        "${file}",
+        "-ansi",
+        "-pedantic",
+        "-Wall",
+        "-lm",
+        "-g",
+        "-o",
+        "${fileDirname}/${fileBasenameNoExtension}"
+      ],
+      "cwd": "${fileDirname}",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb"
+    },
+    {
+      "name": "C: ejecutar archivo activo",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${fileDirname}/${fileBasenameNoExtension}",
+      "cwd": "${fileDirname}",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb"
+    }
+  ]
+}
