@@ -28,6 +28,7 @@
       "name": "C: ejecutar archivo activo",
       "type": "cppdbg",
       "request": "launch",
+      "preLaunchTask": "C/C++: gcc compilar archivo activo",
       "program": "${fileDirname}/${fileBasenameNoExtension}",
       "cwd": "${fileDirname}",
       "stopAtEntry": false,
