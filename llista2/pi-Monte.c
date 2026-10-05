@@ -19,7 +19,7 @@ int main(void)
     {
         x = (long double)(rand()) / RAND_MAX;
         y = (long double)(rand()) / RAND_MAX;
-        printf("X: %Lf Y: %Lf \n", x, y);
+        /*printf("X: %Lf Y: %Lf \n", x, y);*/
         if (x * x + y * y < 1)
         {
             /* Vol dir que el punt esta dins del cercle */
