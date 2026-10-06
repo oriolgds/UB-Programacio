@@ -15,7 +15,10 @@ int main(void)
         bool diferent = false;
         /* Comprovar que el nombre té tres xifres*/
         if (!(N >= 100) && (N <= 999))
+        {
+            printf("N=%d\n Final de dades\n\n", N);
             break;
+        }
 
         /* Comprovar que minim dues xifres són diferents entre elles
         Aixo és el mateix que comprovar que les tres xifres no són iguals
@@ -32,11 +35,18 @@ int main(void)
         /* Si el nombre té tres xifres iguals, l'ometem */
         if (diferent)
         {
-            i = 1;
+            int pas = 1;
+            printf("N = %d\n", N);
             while (N != 495)
             {
-
                 int j = 0, N1, N2;
+
+                /* Actualitzar digits amb el nou valor de N*/
+                for (i = 0; i < 3; i++)
+                {
+                    int f = N / pow(10, i);
+                    digits[i] = f % 10;
+                }
                 /* Aquests dos bucles ordena l'array digits posant el minim a la primera posició recursivament */
                 for (j = 0; j < 3; j++)
                 {
@@ -57,14 +67,22 @@ int main(void)
                     digits[j] = digits[min];
                     digits[min] = temp;
                 }
-                printoutarray(digits);
+                /*printoutarray(digits);*/
                 /* Ara ja tinc l'array ordenat de menor a major i el puc convertir en N1,
                 a més N2 serà el mateix pero amb l'ordre a la inversa */
-                N1 = digits[0] * 1 + digits[1] * 10 + digits[2] * 100;
-                N2 = digits[2] * 1 + digits[1] * 10 + digits[0] * 100;
+                N1 = digits[2] * 1 + digits[1] * 10 + digits[0] * 100;
+                N2 = digits[0] * 1 + digits[1] * 10 + digits[2] * 100;
                 N = N2 - N1;
-                i++;
+                printf("   pas %d: %d-%d = %d\n", pas++, N2, N1, N);
+                /* Descomposició en factors primers */
+                
+                printf("      Entre %d i %d hi ha %d multiples de 25", N1, N2, N2 / N1);
             }
+            printf("El proces ha convergit cap a N=495 en %d passos\n\n", --pas);
+        }
+        else
+        {
+            printf("N = %d El nombre no te almenys 2 xifres diferents, introdueix un altre nombre\n\n", N);
         }
     }
     return 0;
