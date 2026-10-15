@@ -7,7 +7,7 @@
 
 int main(void)
 {
-    unsigned long n;
+    unsigned n;
     printf("\nIntrodueix el nombre o nombres separats per espais a descomposar en factors primers: ");
 
     do
@@ -21,7 +21,7 @@ int main(void)
 
         while (n >= prime)
         {
-            for (i = 2; i <= sqrt(prime); i++)
+            for (i = 2; i * i <= prime; i++)
             {
                 if (prime % i == 0)
                 {
@@ -29,7 +29,7 @@ int main(void)
                     break;
                 }
             }
-            if (i >= sqrt(prime))
+            if (i * i >= prime)
             {
                 unsigned j = 0;
                 /* Vol dir que no s'ha trobat cap divisor per aquest nombre al bucle anterior
@@ -42,10 +42,11 @@ int main(void)
                 }
                 if (j > 0)
                 {
-                    printf("%lu (%lu) ", prime, j);
+                    printf("%u (%u) ", prime, j);
                 }
             }
-            if(prime>=3) prime++; /* Ja que sabem que els parells no son primers */
+            if (prime >= 3)
+                prime++; /* Ja que sabem que els parells no son primers */
             prime++;
         }
         printf("\n");
