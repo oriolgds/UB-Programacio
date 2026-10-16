@@ -39,7 +39,8 @@ int main(void)
             printf("N = %d\n", N);
             while (N != 495)
             {
-                int j = 0, N1, N2;
+                int j = 0, N1, N2, n;
+                /* Utilitzem la variable n per no modificar el valor de N al fer la descomposició en primers */
 
                 /* Actualitzar digits amb el nou valor de N*/
                 for (i = 0; i < 3; i++)
@@ -73,10 +74,33 @@ int main(void)
                 N1 = digits[2] * 1 + digits[1] * 10 + digits[0] * 100;
                 N2 = digits[0] * 1 + digits[1] * 10 + digits[2] * 100;
                 N = N2 - N1;
-                printf("   pas %d: %d-%d = %d\n", pas++, N2, N1, N);
+                n = N;
+                printf("\tpas %d: %d-%d = %d\n", pas++, N2, N1, N);
                 /* Descomposició en factors primers */
-                
-                printf("      Entre %d i %d hi ha %d multiples de 25", N1, N2, N2 / N1);
+                printf("\t\t%d = ", N);
+                int prime = 2, k = 0;
+                while (n % prime == 0)
+                {
+                    n /= prime;
+                    k++;
+                }
+                if (k > 0)
+                {
+                    printf("2 (%d) ", k);
+                }
+                /* Fem una iteració inicial amb el dos, i d'aquesta manera podem utilitzar un increment de 2 per evitar els parells ja que no són primers */
+                for (prime = 3; prime * prime < n; prime += 2)
+                {
+                    k = 0;
+                    while (n % prime == 0)
+                    {
+                        n /= prime;
+                        k++;
+                    }
+                    printf("%d (%d) ", prime, k);
+                }
+
+                printf("\n\t\tEntre %d i %d hi ha %d multiples de 25\n", N1, N2, N2 / N1);
             }
             printf("El proces ha convergit cap a N=495 en %d passos\n\n", --pas);
         }
