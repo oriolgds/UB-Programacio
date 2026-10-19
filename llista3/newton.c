@@ -1,4 +1,7 @@
 /* Aquest programa calcula el zero de una funció amb el mètode de Newton-Raphson
+La principal novetat
+és que no utilitza bucles,
+si no que utilitza una funció recursiva
 Autor: Oriol Giner Díaz
 */
 #include <stdio.h>
@@ -17,7 +20,7 @@ int main(void)
     scanf(" %li", &e);
     iterMax = pow(10, e);
     e = 0;
-    printf("El resultat de l'aproximació és: %f", newton_raphson(x0, &tol, &iterMax, e));
+    printf("El resultat de l'aproximació és: %f\n", newton_raphson(x0, &tol, &iterMax, e));
     return 0;
 }
 
