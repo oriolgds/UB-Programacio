@@ -6,11 +6,11 @@
 #include <stdlib.h>
 
 double f(double x);
-void print_solucions(int solucions, double r[]);
+void print_solucions(int *solucions, double *r, double *z);
 int main(void)
 {
 	int solucions = 3;
-	double r[solucions], z[solucions], tol;
+	double r[3], z[3], tol;
 	int i, j, k, iterMax;
 
 	printf("Introdueix les iteracions maximes  iterMax=10^[i] i=");
@@ -27,14 +27,14 @@ int main(void)
 		scanf(" %lf %lf", &r[i], &z[i]);
 	}
 
-	/*print_solucions(solucions, r);*/
+	print_solucions(&solucions, r, z);
 
 	for (i = 0; i < iterMax; i++)
 	{
 		int c = 0;
 		for (j = 0; j < solucions; j++)
 		{
-			double m = 1, r0;
+			double m = 1, r0, z0;
 			/* Calcular el multiplicatori del denominador */
 			for (k = 0; k < solucions; k++)
 			{
@@ -44,32 +44,39 @@ int main(void)
 				}
 			}
 			r0 = r[j];
+			z0 = z[j];
 			r[j] = r0 - (f(r0) / m);
 			if (fabs(f(r[j])) < tol || fabs((r[j] - r0)) < tol)
 			{
 				c++;
 			}
 		}
-
+		/* Quan c = solucions, vol dir que per totes les solucions es compleix el requisit de la tolerància*/
 		if (c >= solucions)
 			break;
 	}
 	printf("\n\nResultat final:\n");
-	print_solucions(solucions, r);
+	/*print_solucions(solucions, r);*/
 	return 0;
 }
 
-double f(double x)
+/* Aquest funció dona la part real de f(a+bi) on f(z) = x^3-1*/
+double fr(double a, double b)
 {
-	return x * x * x - 1;
+	return a * a * a - 3 * a * b * b - 1;
+}
+/* Aquest funció dona la part imaginaria de f(a+bi) on f(z) = x^3-1*/
+double fi(double a, double b)
+{
+	return 3 * a * a * b - b * b * b;
 }
 
-void print_solucions(int solucions, double r[])
+void print_solucions(int *solucions, double *r, double *z)
 {
 	int i = 0;
-	for (i = 0; i < solucions; i++)
+	for (i = 0; i < *solucions; i++)
 	{
-		printf("Solució %d: %f\n", i + 1, r[i]);
+		printf("Solució %d: %g + %gi\n", i + 1, r[i], z[i]);
 	}
 	return;
 }
