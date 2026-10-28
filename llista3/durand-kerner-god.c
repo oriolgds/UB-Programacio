@@ -5,8 +5,10 @@
 #include <math.h>
 #include <stdlib.h>
 
-double f(double x);
+double fr(double a, double b);
+double fi(double a, double b);
 void print_solucions(int *solucions, double *r, double *z);
+
 int main(void)
 {
 	int solucions = 3;
@@ -34,19 +36,37 @@ int main(void)
 		int c = 0;
 		for (j = 0; j < solucions; j++)
 		{
-			double m = 1, r0, z0;
+			double mr = 1, mi = 0, r0, z0;
 			/* Calcular el multiplicatori del denominador */
 			for (k = 0; k < solucions; k++)
 			{
+				/* Definim la multiplicació i la divisió de complexos:
+				 * z1 = (a + bi); z2 = (c + di)
+				 * z1 · z2 = (ac-bd) + (ad+bc)i
+				 * z1/z2 = (ac+bd)/(c^2+d^2) + (bc-ad)/(c^2+d^2)i
+				 *
+				 * En aquest cas a=r[j] b=z[j] c=r[k] d=z[k]
+				 */
 				if (k != j)
 				{
-					m *= (r[j] - r[k]);
+					double dr = r[j] - r[k];
+					double dz = z[j] - z[k];
+					double tmp = mr * dr - mi * dz;
+					mi = mr * dz + mi * dr;
+					mr = tmp;
 				}
 			}
 			r0 = r[j];
 			z0 = z[j];
-			r[j] = r0 - (f(r0) / m);
-			if (fabs(f(r[j])) < tol || fabs((r[j] - r0)) < tol)
+
+			double a = fr(r0, z0);
+			double b = fi(r0, z0);
+			double den = mr * mr + mi * mi;
+
+			r[j] = r0 - (a * mr + b * mi) / den;
+			z[j] = z0 - (b * mr - a * mi) / den;
+
+			if (fabs(r[j] - r0) < tol && fabs(z[j] - z0) < tol)
 			{
 				c++;
 			}
@@ -56,7 +76,7 @@ int main(void)
 			break;
 	}
 	printf("\n\nResultat final:\n");
-	/*print_solucions(solucions, r);*/
+	print_solucions(&solucions, r, z);
 	return 0;
 }
 
