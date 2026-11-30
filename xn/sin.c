@@ -4,13 +4,14 @@
 #include<time.h>
 #define H 16
 #define N 200
-#define EPOCHS 5000
+#define EPOCHS 50000
 #define LR 0.05
 #define PI 3.14159265358979323846
 int main(){
     double *W1, *W2, *a, *b1, *dW1, *db1, *dW2, db2 = 0.0, b2 = 0.0, *X, *Y;
     int i, j, epoch;
     double loss, z, y_hat, diff, d_out, d_z;
+    char filepath[64];
     FILE *f;
 
     W1 = (double *)malloc(H * sizeof(double));
@@ -84,7 +85,8 @@ int main(){
     printf("Epoca %d - MSE final: %.6f\n", EPOCHS, loss / N);
 
     /* Exportar resultats a CSV */
-    f = fopen("prediccions.csv", "w");
+    snprintf(filepath, sizeof(filepath), "./%d/%d.csv", H, epoch);
+    f = fopen(filepath, "w");
     if(f == NULL){
         printf("Error en crear l'arxiu CSV\n");
         free(W1); free(W2); free(b1); free(a); free(dW1); free(dW2); free(db1); free(X); free(Y);
