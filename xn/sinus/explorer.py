@@ -4,8 +4,7 @@ import csv
 import tty
 import termios
 import select
-import shutil
-from plotext import matplotlib as plt
+import plotext as plt
 
 BASE_DIR = "./xn_output"
 
@@ -18,6 +17,7 @@ def get_key():
         tty.setraw(fd)
         ch = sys.stdin.read(1)
         if ch == "\x1b":
+            # Check if an escape sequence (arrow key) follows
             rlist, _, _ = select.select([sys.stdin], [], [], 0.05)
             if rlist:
                 seq = sys.stdin.read(2)
@@ -101,55 +101,6 @@ def draw_menu(title, subtitle, items, selected_idx, footer):
     print(f"\n\033[90m{footer}\033[0m")
 
 
-def render_braille_fallback(x_vals, real_vals, pred_vals, title):
-    """High-resolution Unicode Braille fallback renderer."""
-    cols, rows = shutil.get_terminal_size((80, 24))
-    w = max(20, cols - 12)
-    h = max(8, rows - 6)
-    pw, ph = w * 2, h * 4
-
-    xmin, xmax = min(x_vals), max(x_vals)
-    if xmax == xmin:
-        xmax += 1.0
-    all_y = real_vals + pred_vals
-    ymin, ymax = min(all_y), max(all_y)
-    if ymax == ymin:
-        ymin -= 1.0
-        ymax += 1.0
-
-    dots = ((0x01, 0x08), (0x02, 0x10), (0x04, 0x20), (0x40, 0x80))
-    grid_real = [[0] * w for _ in range(h)]
-    grid_pred = [[0] * w for _ in range(h)]
-
-    for x, yr, yp in zip(x_vals, real_vals, pred_vals):
-        px = min(pw - 1, max(0, int((x - xmin) / (xmax - xmin) * (pw - 1))))
-        pyr = min(ph - 1, max(0, int((ymax - yr) / (ymax - ymin) * (ph - 1))))
-        pyp = min(ph - 1, max(0, int((ymax - yp) / (ymax - ymin) * (ph - 1))))
-        grid_real[pyr // 4][px // 2] |= dots[pyr % 4][px % 2]
-        grid_pred[pyp // 4][px // 2] |= dots[pyp % 4][px % 2]
-
-    print(f"\033[1m{title}\033[0m")
-    print(f"  \033[36m── Real sin(x)\033[0m   \033[33m── Prediccion\033[0m")
-    for r in range(h):
-        y_tick = ymax - (r / max(1, h - 1)) * (ymax - ymin)
-        label = f"{y_tick:6.2f} │" if r in (0, h // 2, h - 1) else "       │"
-        line_chars = []
-        for c in range(w):
-            mr, mp = grid_real[r][c], grid_pred[r][c]
-            if mr and mp:
-                line_chars.append(f"\033[32m{chr(0x2800 | mr | mp)}\033[0m")
-            elif mp:
-                line_chars.append(f"\033[33m{chr(0x2800 | mp)}\033[0m")
-            elif mr:
-                line_chars.append(f"\033[36m{chr(0x2800 | mr)}\033[0m")
-            else:
-                line_chars.append(" ")
-        print(label + "".join(line_chars))
-    print("       └" + "─" * w)
-    x_axis_str = f"{xmin:.2f}" + " " * max(1, w - 12) + f"{xmax:.2f}"
-    print("        " + x_axis_str)
-
-
 def plot_csv(neuron_folder, csv_filename):
     filepath = os.path.join(BASE_DIR, neuron_folder, csv_filename)
     x_vals, real_vals, pred_vals = [], [], []
@@ -167,20 +118,16 @@ def plot_csv(neuron_folder, csv_filename):
         f"{int(epoch_val):,}" if epoch_val != float("inf") and epoch_val.is_integer()
         else csv_filename
     )
-    title = f"Neurons: {neuron_folder} | Epochs: {epoch_display} | MSE: {mse:.6f}"
 
     clear_screen()
-    try:
-        plt.clf()
-        plt.plot(x_vals, real_vals, label="Real sin(x)", color="cyan")
-        plt.plot(x_vals, pred_vals, label="Prediccion", color="yellow")
-        plt.title(title)
-        plt.xlabel("x")
-        plt.ylabel("y")
-        plt.grid(True)
-        plt.show()
-    except Exception:
-        render_braille_fallback(x_vals, real_vals, pred_vals, title)
+    plt.clear_figure()
+    plt.plot(x_vals, real_vals, label="Real sin(x)", color="cyan")
+    plt.plot(x_vals, pred_vals, label="Prediccion", color="yellow")
+    plt.title(f"Neurons: {neuron_folder} | Epochs: {epoch_display} | MSE: {mse:.6f}")
+    plt.xlabel("x")
+    plt.ylabel("y")
+    plt.grid(True, True)
+    plt.show()
 
     print("\033[90m[Enter / Left / b] Back to epochs   [q] Quit\033[0m")
     while True:
