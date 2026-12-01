@@ -87,7 +87,7 @@ int main(){
             printf("Epoca %d - MSE: %.6f\n", epoch, loss / N);
         }
     }
-    printf("Epoca %d - MSE final: %.6f\n", EPOCHS, loss / N);
+    printf("Epoca %d - MSE final: %.12lf\n", EPOCHS, loss / N);
 
     /* Crear la carpeta xn_output i la subcarpeta de neurones si no existeixen */
     if(mkdir("./xn_output", 0755) != 0 && errno != EEXIST){
