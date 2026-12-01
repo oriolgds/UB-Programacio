@@ -7,10 +7,10 @@ from itertools import product
 
 # === Configuration ===
 EXECUTABLE = "./sin.exe"
-SOURCE_FILES = ["sin_2.c", "sin.c"]  # Fallback if EXECUTABLE is not compiled yet
+SOURCE_FILES = ["sin.c"]  # Fallback if EXECUTABLE is not compiled yet
 
 NEURONS_LIST = [2, 4, 8, 16, 32, 64]
-EPOCHS_LIST = [5000, 50000, 500000, 5000000, 10000000]
+EPOCHS_LIST = [5000, 50000, 500000, 5000000]
 MAX_WORKERS = os.cpu_count() or 4
 
 
@@ -24,7 +24,7 @@ def resolve_executable():
     for src in SOURCE_FILES:
         if os.path.isfile(src):
             print(f"'{EXECUTABLE}' not found. Compiling {src} with -O2...")
-            subprocess.run(["gcc", "-O2", src, "-lm", "-o", EXECUTABLE], check=True)
+            subprocess.run(["gcc", "-O2", src, "-lm", "-ansi", "-pedantic", "-o", EXECUTABLE], check=True)
             return EXECUTABLE
 
     raise FileNotFoundError(

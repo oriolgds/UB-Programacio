@@ -3,54 +3,42 @@ import sys
 import csv
 import tty
 import termios
-import select
-import shutil
-from plotext import matplotlib as plt
+import matplotlib.pyplot as plt
 
 BASE_DIR = "./xn_output"
 
 
 def get_key():
-    """Read a single keypress on Linux (supports arrow keys, Enter, Esc, q)."""
+    """Lee una pulsación de tecla en Linux sin búfer."""
     fd = sys.stdin.fileno()
     old_settings = termios.tcgetattr(fd)
     try:
         tty.setraw(fd)
-        ch = sys.stdin.read(1)
-        if ch == "\x1b":
-            rlist, _, _ = select.select([sys.stdin], [], [], 0.05)
-            if rlist:
-                seq = sys.stdin.read(2)
-                if seq == "[A":
-                    return "UP"
-                elif seq == "[B":
-                    return "DOWN"
-                elif seq == "[C":
-                    return "ENTER"
-                elif seq == "[D":
-                    return "BACK"
-            return "BACK"
-        elif ch in ("\r", "\n"):
-            return "ENTER"
-        elif ch in ("q", "Q", "\x03"):
-            return "QUIT"
-        elif ch in ("b", "B", "\x7f"):
-            return "BACK"
-        elif ch in ("w", "W", "k", "K"):
-            return "UP"
-        elif ch in ("s", "S", "j", "J"):
-            return "DOWN"
-        return ch
+        data = os.read(fd, 16)
     finally:
         termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
 
+    if not data:
+        return ""
+    if data in (b"\x1b[A", b"\x1bOA", b"w", b"W", b"k", b"K"):
+        return "UP"
+    if data in (b"\x1b[B", b"\x1bOB", b"s", b"S", b"j", b"J"):
+        return "DOWN"
+    if data in (b"\x1b[C", b"\x1bOC", b"\r", b"\n"):
+        return "ENTER"
+    if data in (b"\x1b[D", b"\x1bOD", b"\x1b", b"\x7f", b"b", b"B"):
+        return "BACK"
+    if data in (b"q", b"Q", b"\x03"):
+        return "QUIT"
+    return ""
+
 
 def clear_screen():
-    os.system("clear")
+    sys.stdout.write("\033[2J\033[H")
+    sys.stdout.flush()
 
 
 def parse_epoch_value(filename):
-    """Convert '5.000000E+03.csv' -> 5000.0 for numeric sorting and clean display."""
     stem = os.path.splitext(filename)[0]
     try:
         return float(stem)
@@ -101,94 +89,127 @@ def draw_menu(title, subtitle, items, selected_idx, footer):
     print(f"\n\033[90m{footer}\033[0m")
 
 
-def render_braille_fallback(x_vals, real_vals, pred_vals, title):
-    """High-resolution Unicode Braille fallback renderer."""
-    cols, rows = shutil.get_terminal_size((80, 24))
-    w = max(20, cols - 12)
-    h = max(8, rows - 6)
-    pw, ph = w * 2, h * 4
-
-    xmin, xmax = min(x_vals), max(x_vals)
-    if xmax == xmin:
-        xmax += 1.0
-    all_y = real_vals + pred_vals
-    ymin, ymax = min(all_y), max(all_y)
-    if ymax == ymin:
-        ymin -= 1.0
-        ymax += 1.0
-
-    dots = ((0x01, 0x08), (0x02, 0x10), (0x04, 0x20), (0x40, 0x80))
-    grid_real = [[0] * w for _ in range(h)]
-    grid_pred = [[0] * w for _ in range(h)]
-
-    for x, yr, yp in zip(x_vals, real_vals, pred_vals):
-        px = min(pw - 1, max(0, int((x - xmin) / (xmax - xmin) * (pw - 1))))
-        pyr = min(ph - 1, max(0, int((ymax - yr) / (ymax - ymin) * (ph - 1))))
-        pyp = min(ph - 1, max(0, int((ymax - yp) / (ymax - ymin) * (ph - 1))))
-        grid_real[pyr // 4][px // 2] |= dots[pyr % 4][px % 2]
-        grid_pred[pyp // 4][px // 2] |= dots[pyp % 4][px % 2]
-
-    print(f"\033[1m{title}\033[0m")
-    print(f"  \033[36m── Real sin(x)\033[0m   \033[33m── Prediccion\033[0m")
-    for r in range(h):
-        y_tick = ymax - (r / max(1, h - 1)) * (ymax - ymin)
-        label = f"{y_tick:6.2f} │" if r in (0, h // 2, h - 1) else "       │"
-        line_chars = []
-        for c in range(w):
-            mr, mp = grid_real[r][c], grid_pred[r][c]
-            if mr and mp:
-                line_chars.append(f"\033[32m{chr(0x2800 | mr | mp)}\033[0m")
-            elif mp:
-                line_chars.append(f"\033[33m{chr(0x2800 | mp)}\033[0m")
-            elif mr:
-                line_chars.append(f"\033[36m{chr(0x2800 | mr)}\033[0m")
-            else:
-                line_chars.append(" ")
-        print(label + "".join(line_chars))
-    print("       └" + "─" * w)
-    x_axis_str = f"{xmin:.2f}" + " " * max(1, w - 12) + f"{xmax:.2f}"
-    print("        " + x_axis_str)
-
-
-def plot_csv(neuron_folder, csv_filename):
+def load_csv_data(neuron_folder, csv_filename):
     filepath = os.path.join(BASE_DIR, neuron_folder, csv_filename)
     x_vals, real_vals, pred_vals = [], [], []
-
     with open(filepath, "r", newline="") as f:
         reader = csv.DictReader(f)
         for row in reader:
             x_vals.append(float(row["x"]))
             real_vals.append(float(row["real"]))
             pred_vals.append(float(row["prediccion"]))
-
     mse = sum((p - r) ** 2 for p, r in zip(pred_vals, real_vals)) / len(real_vals)
-    epoch_val = parse_epoch_value(csv_filename)
-    epoch_display = (
-        f"{int(epoch_val):,}" if epoch_val != float("inf") and epoch_val.is_integer()
-        else csv_filename
-    )
-    title = f"Neurons: {neuron_folder} | Epochs: {epoch_display} | MSE: {mse:.6f}"
+    return x_vals, real_vals, pred_vals, mse
+
+
+def open_excel_chart(neuron_folder, files, start_idx):
+    """Abre una ventana gráfica de alta definición con estética limpia tipo Excel."""
+    state = {"idx": start_idx}
+
+    plt.rcParams["toolbar"] = "toolbar2"
+    fig, ax = plt.subplots(figsize=(10.5, 6), dpi=110)
+    fig.patch.set_facecolor("#FFFFFF")
+
+    def render_current():
+        csv_filename = files[state["idx"]]
+        x_vals, real_vals, pred_vals, mse = load_csv_data(neuron_folder, csv_filename)
+
+        epoch_val = parse_epoch_value(csv_filename)
+        epoch_display = (
+            f"{int(epoch_val):,}" if epoch_val != float("inf") and epoch_val.is_integer()
+            else csv_filename
+        )
+
+        ax.clear()
+        ax.set_facecolor("#FFFFFF")
+
+        # Colores clásicos de Excel (Azul #4472C4 y Naranja #ED7D31)
+        ax.plot(
+            x_vals, real_vals,
+            label="Real sin(x)",
+            color="#4472C4",
+            linewidth=2.4,
+            alpha=0.95,
+        )
+        ax.plot(
+            x_vals, pred_vals,
+            label="Predicción red neuronal",
+            color="#ED7D31",
+            linewidth=2.2,
+            linestyle="--",
+        )
+
+        # Estilo de ejes y cuadrícula tipo Excel
+        ax.set_title(
+            f"Aproximación de sin(x) — {neuron_folder} Neuronas | {epoch_display} Epochs",
+            fontsize=13,
+            fontweight="bold",
+            color="#262626",
+            pad=14,
+        )
+        ax.set_xlabel("x (radianes)", fontsize=10.5, color="#404040", labelpad=8)
+        ax.set_ylabel("y", fontsize=10.5, color="#404040", labelpad=8)
+
+        ax.grid(True, which="major", axis="y", linestyle="-", linewidth=0.7, color="#D9D9D9")
+        ax.grid(True, which="major", axis="x", linestyle=":", linewidth=0.5, color="#E8E8E8")
+        ax.axhline(0, color="#BFBFBF", linewidth=0.9)
+        ax.axvline(0, color="#BFBFBF", linewidth=0.9)
+
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.spines["left"].set_color("#BFBFBF")
+        ax.spines["bottom"].set_color("#BFBFBF")
+        ax.tick_params(colors="#404040", labelsize=9.5)
+
+        # Leyenda superior centrada estilo Excel
+        ax.legend(
+            loc="upper center",
+            bbox_to_anchor=(0.5, -0.12),
+            ncol=2,
+            frameon=False,
+            fontsize=10,
+        )
+
+        # Cuadro informativo con el MSE exacto
+        ax.text(
+            0.02, 0.96,
+            f"Neuronas (H): {neuron_folder}\nEpochs: {epoch_display}\nMSE: {mse:.8f}",
+            transform=ax.transAxes,
+            fontsize=9.5,
+            verticalalignment="top",
+            color="#262626",
+            bbox=dict(boxstyle="round,pad=0.45", facecolor="#F8F9FA", edgecolor="#D9D9D9"),
+        )
+
+        if fig.canvas.manager is not None:
+            fig.canvas.manager.set_window_title(
+                f"Neuronas: {neuron_folder} | Epochs: {epoch_display} ({state['idx'] + 1}/{len(files)})"
+            )
+
+        fig.tight_layout()
+        fig.canvas.draw_idle()
+
+    def on_key_press(event):
+        if event.key == "right":
+            state["idx"] = (state["idx"] + 1) % len(files)
+            render_current()
+        elif event.key == "left":
+            state["idx"] = (state["idx"] - 1) % len(files)
+            render_current()
+        elif event.key in ("escape", "q"):
+            plt.close(fig)
+
+    fig.canvas.mpl_connect("key_press_event", on_key_press)
+    render_current()
 
     clear_screen()
-    try:
-        plt.clf()
-        plt.plot(x_vals, real_vals, label="Real sin(x)", color="cyan")
-        plt.plot(x_vals, pred_vals, label="Prediccion", color="yellow")
-        plt.title(title)
-        plt.xlabel("x")
-        plt.ylabel("y")
-        plt.grid(True)
-        plt.show()
-    except Exception:
-        render_braille_fallback(x_vals, real_vals, pred_vals, title)
-
-    print("\033[90m[Enter / Left / b] Back to epochs   [q] Quit\033[0m")
-    while True:
-        key = get_key()
-        if key in ("ENTER", "BACK"):
-            return "BACK"
-        elif key == "QUIT":
-            return "QUIT"
+    print("\033[1;36mGráfico abierto en ventana externa.\033[0m")
+    print("\033[90mControles dentro de la ventana:\033[0m")
+    print("  • Flechas Izquierda / Derecha: cambiar de epoch sin cerrar la ventana")
+    print("  • Barra inferior: hacer zoom, mover o guardar como PNG")
+    print("  • Esc / q / cerrar ventana: volver al menú\n")
+    plt.show()
+    return state["idx"]
 
 
 def main():
@@ -197,7 +218,7 @@ def main():
     while True:
         neurons = get_neuron_folders()
         if not neurons:
-            print(f"No neuron folders found in '{BASE_DIR}'. Run your C program first.")
+            print(f"No se encontraron carpetas en '{BASE_DIR}'. Ejecuta primero el programa en C.")
             return
 
         neuron_idx = min(neuron_idx, len(neurons) - 1)
@@ -206,11 +227,11 @@ def main():
         ]
 
         draw_menu(
-            title="xn_output Explorer — Select Neurons (H)",
-            subtitle=f"Directory: {os.path.abspath(BASE_DIR)}",
+            title="xn_output Explorer — Selecciona Neuronas (H)",
+            subtitle=f"Directorio: {os.path.abspath(BASE_DIR)}",
             items=neuron_labels,
             selected_idx=neuron_idx,
-            footer="[Up/Down] Navigate   [Enter] Open folder   [q] Quit",
+            footer="[↑ / ↓] Navegar   [Enter / →] Abrir carpeta   [q] Salir",
         )
 
         key = get_key()
@@ -229,7 +250,7 @@ def main():
                 files = get_epoch_files(selected_neuron)
                 if not files:
                     clear_screen()
-                    print(f"No CSV files in {BASE_DIR}/{selected_neuron}. Press any key...")
+                    print(f"No hay archivos CSV en {BASE_DIR}/{selected_neuron}. Pulsa una tecla...")
                     get_key()
                     break
 
@@ -237,11 +258,11 @@ def main():
                 epoch_labels = [format_epoch_label(f) for f in files]
 
                 draw_menu(
-                    title=f"Neurons: {selected_neuron} — Select Epochs",
-                    subtitle=f"Directory: {os.path.abspath(os.path.join(BASE_DIR, selected_neuron))}",
+                    title=f"Neurons: {selected_neuron} — Selecciona Epochs",
+                    subtitle=f"Directorio: {os.path.abspath(os.path.join(BASE_DIR, selected_neuron))}",
                     items=epoch_labels,
                     selected_idx=epoch_idx,
-                    footer="[Up/Down] Navigate   [Enter] Plot graph   [Left/b] Back   [q] Quit",
+                    footer="[↑ / ↓] Navegar   [Enter / →] Abrir gráfico Excel   [← / b] Volver   [q] Salir",
                 )
 
                 sub_key = get_key()
@@ -255,10 +276,7 @@ def main():
                     clear_screen()
                     return
                 elif sub_key == "ENTER":
-                    action = plot_csv(selected_neuron, files[epoch_idx])
-                    if action == "QUIT":
-                        clear_screen()
-                        return
+                    epoch_idx = open_excel_chart(selected_neuron, files, epoch_idx)
 
 
 if __name__ == "__main__":
