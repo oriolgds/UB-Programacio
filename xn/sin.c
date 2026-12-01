@@ -89,8 +89,13 @@ int main(){
     }
     printf("Epoca %d - MSE final: %.6f\n", EPOCHS, loss / N);
 
-    /* Crear la carpeta si no existeix */
-    snprintf(filepath, sizeof(filepath), "./%d", H);
+    /* Crear la carpeta xn_output i la subcarpeta de neurones si no existeixen */
+    if(mkdir("./xn_output", 0755) != 0 && errno != EEXIST){
+        perror("Error en crear el directori xn_output");
+        free(W1); free(W2); free(b1); free(a); free(dW1); free(dW2); free(db1); free(X); free(Y);
+        return 1;
+    }
+    snprintf(filepath, sizeof(filepath), "./xn_output/%d", H);
     if(mkdir(filepath, 0755) != 0 && errno != EEXIST){
         perror("Error en crear el directori");
         free(W1); free(W2); free(b1); free(a); free(dW1); free(dW2); free(db1); free(X); free(Y);
@@ -98,7 +103,7 @@ int main(){
     }
 
     /* Exportar resultats a CSV */
-    snprintf(filepath, sizeof(filepath), "./%d/%E.csv", H, (double)epoch);
+    snprintf(filepath, sizeof(filepath), "./xn_output/%d/%E.csv", H, (double)epoch);
     f = fopen(filepath, "w");
     if(f == NULL){
         printf("Error en crear l'arxiu CSV\n");
