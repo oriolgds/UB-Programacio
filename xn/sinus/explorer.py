@@ -120,7 +120,7 @@ def plot_csv(neuron_folder, csv_filename):
     )
 
     clear_screen()
-    plt.clf()
+    plt.clear_figure()
     plt.plot(x_vals, real_vals, label="Real sin(x)", color="cyan")
     plt.plot(x_vals, pred_vals, label="Prediccion", color="yellow")
     plt.title(f"Neurons: {neuron_folder} | Epochs: {epoch_display} | MSE: {mse:.6f}")
