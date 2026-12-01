@@ -2,18 +2,23 @@
 #include<stdlib.h>
 #include<math.h>
 #include<time.h>
-#define H 16
+#include<sys/stat.h>
+#include<errno.h>
+/*#define H 16
+#define EPOCHS 50000*/
 #define N 200
-#define EPOCHS 50000
 #define LR 0.05
 #define PI 3.14159265358979323846
 int main(){
     double *W1, *W2, *a, *b1, *dW1, *db1, *dW2, db2 = 0.0, b2 = 0.0, *X, *Y;
-    int i, j, epoch;
+    int i, j, epoch, H = 16, EPOCHS = 5000;
     double loss, z, y_hat, diff, d_out, d_z;
     char filepath[64];
     FILE *f;
-
+    printf("Introdueix el nombre de neurones (16): ");
+    if(scanf("%d", &H) != 1 || H < 1) H = 16;
+    printf("Introdueix el nombre de epochs (5000): ");
+    if(scanf("%d", &EPOCHS) != 1 || EPOCHS < 1) EPOCHS = 5000;
     W1 = (double *)malloc(H * sizeof(double));
     W2 = (double *)malloc(H * sizeof(double));
     a = (double *)calloc(H, sizeof(double));
@@ -84,8 +89,16 @@ int main(){
     }
     printf("Epoca %d - MSE final: %.6f\n", EPOCHS, loss / N);
 
+    /* Crear la carpeta si no existeix */
+    snprintf(filepath, sizeof(filepath), "./%d", H);
+    if(mkdir(filepath, 0755) != 0 && errno != EEXIST){
+        perror("Error en crear el directori");
+        free(W1); free(W2); free(b1); free(a); free(dW1); free(dW2); free(db1); free(X); free(Y);
+        return 1;
+    }
+
     /* Exportar resultats a CSV */
-    snprintf(filepath, sizeof(filepath), "./%d/%d.csv", H, epoch);
+    snprintf(filepath, sizeof(filepath), "./%d/%E.csv", H, (double)epoch);
     f = fopen(filepath, "w");
     if(f == NULL){
         printf("Error en crear l'arxiu CSV\n");
