@@ -17,14 +17,14 @@ per carpeta i mostren la descripció i l'autor extrets del capçalera de cada co
 
 | Fitxer | Descripció | Autor |
 |--------|------------|-------|
-| [parcial_2025/](https://github.com/oriolgds/UB-Programacio/blob/main/examens/parcial_2025/GinerOriol-Parcial.c) | Conté 1 fitxer(s) | [Vegeu a baix](#examens-parcial_2025) |
+| [parcial_2025/](https://github.com/oriolgds/UB-Programacio/blob/main/examens/parcial_2025/GinerOriol-Parcial.c) | Conté 1 fitxer | [Vegeu a baix](#examens-parcial_2025) |
   ### <a id="examens-parcial_2025"></a>examens/parcial_2025
 
   | Fitxer | Descripció | Autor |
   |--------|------------|-------|
   | [examens/parcial_2025/GinerOriol-Parcial.c](https://github.com/oriolgds/UB-Programacio/blob/main/examens/parcial_2025/GinerOriol-Parcial.c) | Aquest codi comprova una propietat dels nombres enters de 3 xifres amb mínim 2 xifres diferents | Oriol Giner Diaz |
 
-| [practica1_mati/](https://github.com/oriolgds/UB-Programacio/blob/main/examens/practica1_mati/GinerOriol-prac1.c) | Conté 1 fitxer(s) | [Vegeu a baix](#examens-practica1_mati) |
+| [practica1_mati/](https://github.com/oriolgds/UB-Programacio/blob/main/examens/practica1_mati/GinerOriol-prac1.c) | Conté 1 fitxer | [Vegeu a baix](#examens-practica1_mati) |
   ### <a id="examens-practica1_mati"></a>examens/practica1_mati
 
   | Fitxer | Descripció | Autor |
@@ -87,7 +87,7 @@ per carpeta i mostren la descripció i l'autor extrets del capçalera de cada co
 | [llista5/ordenats.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/ordenats.c) | Aquest codi omple un vector u de manera que els valors queden ordenats | Oriol Giner Díaz |
 | [llista5/prod-pol.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/prod-pol.c) | Aquest codi defineix una funció que multiplica polinomis i després calcula el polinomi p a una potència k | Oriol Giner Díaz |
 | [llista5/tartaglia.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/tartaglia.c) | Aquest programa imprimeix el triangle de Tartaglia (triangle de Pascal) | Oriol Giner Díaz |
-| [producteMatrius/](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/producteMatrius/matrius.c) | Conté 2 fitxer(s) | [Vegeu a baix](#llista5-productematrius) |
+| [producteMatrius/](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/producteMatrius/matrius.c) | Conté 2 fitxers | [Vegeu a baix](#llista5-productematrius) |
   ### <a id="llista5-productematrius"></a>llista5/producteMatrius
 
   | Fitxer | Descripció | Autor |
@@ -109,7 +109,7 @@ per carpeta i mostren la descripció i l'autor extrets del capçalera de cada co
 
 | Fitxer | Descripció | Autor |
 |--------|------------|-------|
-| [sinus/](https://github.com/oriolgds/UB-Programacio/blob/main/xn/sinus/sin.c) | Conté 1 fitxer(s) | [Vegeu a baix](#xn-sinus) |
+| [sinus/](https://github.com/oriolgds/UB-Programacio/blob/main/xn/sinus/sin.c) | Conté 1 fitxer | [Vegeu a baix](#xn-sinus) |
   ### <a id="xn-sinus"></a>xn/sinus
 
   | Fitxer | Descripció | Autor |

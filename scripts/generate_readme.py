@@ -148,9 +148,11 @@ def generate_readme() -> str:
             )
             first_file = sub_entries[0][0]
             url = file_github_url(first_file)
+            count = len(sub_entries)
+            fitxer_word = "fitxer" if count == 1 else "fitxers"
             lines.append(
                 f"{prefix}| [{sub_label}/]({url}) | "
-                f"Conté {len(sub_entries)} fitxer(s) | "
+                f"Conté {count} {fitxer_word} | "
                 f"[Vegeu a baix](#{anchor(subfolder)}) |"
             )
             # Write nested table
