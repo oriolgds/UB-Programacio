@@ -79,12 +79,62 @@ def parse_c_file(path: Path) -> dict[str, str]:
     return {"description": description, "autor": autor}
 
 
-def folder_label(rel_path: Path) -> str:
-    """Human readable label for a folder path."""
-    parts = rel_path.parts
-    if len(parts) == 1 or rel_path.parent == Path("."):
-        return "Arrel"
-    return str(rel_path.parent)
+def anchor(label: str) -> str:
+    """Create a markdown anchor id from a label."""
+    return label.lower().replace(" ", "-").replace("/", "-")
+
+
+def write_folder_table(
+    folders: dict,
+    folder: str,
+    lines: list[str],
+    indent: int = 0,
+) -> None:
+    """Write a table for a folder, recursively including subfolders."""
+    prefix = "  " * indent
+    label = folder if folder != "." else "Arrel"
+    lines.append(f'{prefix}### 📂 <a id="{anchor(label)}"></a>{label}')
+    lines.append("")
+    lines.append(f"{prefix}| Fitxer | Descripció | Autor |")
+    lines.append(f"{prefix}|--------|------------|-------|")
+
+    # Direct files in this folder
+    entries = sorted(
+        [e for e in folders.get(folder, []) if Path(e[0]).parent == Path(folder)],
+        key=lambda x: x[0].name,
+    )
+    for rel, info in entries:
+        url = file_github_url(rel)
+        lines.append(
+            f"{prefix}| [`{rel}`]({url}) | {info['description']} | {info['autor']} |"
+        )
+
+    # Subfolder entries (one row per subfolder with link to its section)
+    subfolders = sorted(
+        {
+            f for f in folders.keys()
+            if Path(f).parent == Path(folder) and f != folder
+        }
+    )
+    for subfolder in subfolders:
+        sub_rel = Path(subfolder)
+        sub_label = sub_rel.name
+        sub_entries = sorted(
+            folders[subfolder], key=lambda x: x[0].name
+        )
+        first_file = sub_entries[0][0]
+        url = file_github_url(first_file)
+        count = len(sub_entries)
+        fitxer_word = "fitxer" if count == 1 else "fitxers"
+        lines.append(
+            f"{prefix}| [`{sub_label}/`]({url}) | "
+            f"📦 Conté {count} {fitxer_word} | "
+            f"[⬇️ Vegeu a baix](#{anchor(subfolder)}) |"
+        )
+        # Write nested table
+        write_folder_table(folders, subfolder, lines, indent + 1)
+
+    lines.append("")
 
 
 def generate_readme() -> str:
@@ -100,65 +150,16 @@ def generate_readme() -> str:
         folders.setdefault(folder, []).append((rel, info))
 
     lines: list[str] = []
-    lines.append("# Índex del Repositori")
+    lines.append("# 📁 Índex del Repositori")
     lines.append("")
-    lines.append("Aquest README és un índex automàtic de tots els fitxers `.c` del repositori,")
-    lines.append("generat per un *GitHub Action* a cada *push*. Els fitxers estan classificats")
-    lines.append("per carpeta i mostren la descripció i l'autor extrets del capçalera de cada codi.")
+    lines.append(
+        "> Aquest README és un índex automàtic de tots els fitxers `.c` del repositori, "
+        "generat per un *GitHub Action* a cada *push*. Els fitxers estan classificats "
+        "per carpeta i mostren la descripció i l'autor extrets del capçalera de cada codi."
+    )
     lines.append("")
-    lines.append("## Estructura per carpetes")
+    lines.append("## 📂 Estructura per carpetes")
     lines.append("")
-
-    # Anchor sanitizer for markdown links to headers
-    def anchor(label: str) -> str:
-        return label.lower().replace(" ", "-").replace("/", "-")
-
-    def write_folder_table(folder: str, indent: int = 0) -> None:
-        """Write a table for a folder, recursively including subfolders."""
-        prefix = "  " * indent
-        label = folder if folder != "." else "Arrel"
-        lines.append(f'{prefix}### <a id="{anchor(label)}"></a>{label}')
-        lines.append("")
-        lines.append(f"{prefix}| Fitxer | Descripció | Autor |")
-        lines.append(f"{prefix}|--------|------------|-------|")
-
-        # Direct files in this folder
-        entries = sorted(
-            [e for e in folders.get(folder, []) if Path(e[0]).parent == Path(folder)],
-            key=lambda x: x[0].name,
-        )
-        for rel, info in entries:
-            url = file_github_url(rel)
-            lines.append(
-                f"{prefix}| [{rel}]({url}) | {info['description']} | {info['autor']} |"
-            )
-
-        # Subfolder entries (one row per subfolder with link to its section)
-        subfolders = sorted(
-            {
-                f for f in folders.keys()
-                if Path(f).parent == Path(folder) and f != folder
-            }
-        )
-        for subfolder in subfolders:
-            sub_rel = Path(subfolder)
-            sub_label = sub_rel.name
-            sub_entries = sorted(
-                folders[subfolder], key=lambda x: x[0].name
-            )
-            first_file = sub_entries[0][0]
-            url = file_github_url(first_file)
-            count = len(sub_entries)
-            fitxer_word = "fitxer" if count == 1 else "fitxers"
-            lines.append(
-                f"{prefix}| [{sub_label}/]({url}) | "
-                f"Conté {count} {fitxer_word} | "
-                f"[Vegeu a baix](#{anchor(subfolder)}) |"
-            )
-            # Write nested table
-            write_folder_table(subfolder, indent + 1)
-
-        lines.append("")
 
     # Top-level folders only (folders whose parent is the repo root)
     all_folder_paths = set(folders.keys())
@@ -172,11 +173,13 @@ def generate_readme() -> str:
         {f for f in all_folder_paths if Path(f).parent == Path(".")}
     )
     for folder in top_level:
-        write_folder_table(folder)
+        write_folder_table(folders, folder, lines)
 
     lines.append("---")
     lines.append("")
-    lines.append("*Generat automàticament per [generate_readme.py](scripts/generate_readme.py)*")
+    lines.append(
+        "*Generat automàticament per [generate_readme.py](scripts/generate_readme.py)*"
+    )
 
     return "\n".join(lines) + "\n"
 
