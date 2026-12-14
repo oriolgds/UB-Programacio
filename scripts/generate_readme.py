@@ -109,14 +109,18 @@ def generate_readme() -> str:
     lines.append("## Estructura per carpetes")
     lines.append("")
 
+    # Anchor sanitizer for markdown links to headers
+    def anchor(label: str) -> str:
+        return label.lower().replace(" ", "-").replace("/", "-")
+
     def write_folder_table(folder: str, indent: int = 0) -> None:
         """Write a table for a folder, recursively including subfolders."""
         prefix = "  " * indent
         label = folder if folder != "." else "Arrel"
-        lines.append(f"{prefix}### {label}")
+        lines.append(f'{prefix}### <a id="{anchor(label)}"></a>{label}')
         lines.append("")
-        lines.append(f"{prefix}| Fitxer | Descripció | Autor | Subcarpetes |")
-        lines.append(f"{prefix}|--------|------------|-------|-------------|")
+        lines.append(f"{prefix}| Fitxer | Descripció | Autor |")
+        lines.append(f"{prefix}|--------|------------|-------|")
 
         # Direct files in this folder
         entries = sorted(
@@ -126,10 +130,10 @@ def generate_readme() -> str:
         for rel, info in entries:
             url = file_github_url(rel)
             lines.append(
-                f"{prefix}| [{rel}]({url}) | {info['description']} | {info['autor']} | |"
+                f"{prefix}| [{rel}]({url}) | {info['description']} | {info['autor']} |"
             )
 
-        # Subfolder entries (one row per subfolder, with nested table)
+        # Subfolder entries (one row per subfolder with link to its section)
         subfolders = sorted(
             {
                 f for f in folders.keys()
@@ -138,16 +142,16 @@ def generate_readme() -> str:
         )
         for subfolder in subfolders:
             sub_rel = Path(subfolder)
+            sub_label = sub_rel.name
             sub_entries = sorted(
                 folders[subfolder], key=lambda x: x[0].name
             )
             first_file = sub_entries[0][0]
             url = file_github_url(first_file)
-            sub_label = sub_rel.name
             lines.append(
                 f"{prefix}| [{sub_label}/]({url}) | "
-                f"Conté {len(sub_entries)} fitxer(s) | | "
-                f"Vegeu a baix |"
+                f"Conté {len(sub_entries)} fitxer(s) | "
+                f"[Vegeu a baix](#{anchor(subfolder)}) |"
             )
             # Write nested table
             write_folder_table(subfolder, indent + 1)
