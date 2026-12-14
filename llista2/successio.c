@@ -1,3 +1,6 @@
+/* Aquest programa calcula una successio recursiva i els quocients entre termes consecutius
+ * Autor: Oriol Giner Díaz
+*/
 #include <stdio.h>
 #include <math.h>
 int main(void)

@@ -1,3 +1,6 @@
+/* Aquest programa imprimeix el triangle de Tartaglia (triangle de Pascal)
+ * Autor: Oriol Giner Díaz
+*/
 #include<stdio.h>
 #include<stdlib.h>
 #include<math.h>

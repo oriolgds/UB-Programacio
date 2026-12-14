@@ -1,3 +1,6 @@
+/* Aquest programa simula temperatures diàries setmanals i calcula mitjanes, màximes i mínimes
+ * Autor: Oriol Giner Díaz
+*/
 /* 36. Llegiu un nombre enter T (nombre de dies).
 Simuleu la temperatura diària d’una ciutat generant valors aleatoris reals entre −5.0 i 35.0.
 Cada 7 dies (una setmana) mostreu la temperatura mitjana d’aquella setmana, la màxima i la mínima.

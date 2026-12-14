@@ -1,3 +1,6 @@
+/* Aquest programa calcula les normes 1 i 2 d'una matriu
+ * Autor: Oriol Giner Díaz
+*/
 #include<stdio.h>
 #include<stdlib.h>
 #include<math.h>

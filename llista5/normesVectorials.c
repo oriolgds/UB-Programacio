@@ -1,3 +1,6 @@
+/* Aquest programa calcula les tres normes d'un vector
+ * Autor: Oriol Giner Díaz
+*/
 #include<stdio.h>
 #include<stdlib.h>
 #include<math.h>

@@ -1,4 +1,6 @@
-/* Aquest fitxer conté una funció per saber si un caracter és vocal o no */
+/* Aquesta funcio comprova si un caracter és vocal o no
+ * Autor: Oriol Giner Díaz
+*/
 #include<stdio.h>
 
 int esVocal(char a){

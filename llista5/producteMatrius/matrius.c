@@ -1,3 +1,6 @@
+/* Aquest programa realitza el producte de dues matrius i calcula AB - BA
+ * Autor: Oriol Giner Díaz
+*/
 #include<stdio.h>
 #include<stdlib.h>
 void llegirMatrius(double **c, int fil, int col);

@@ -1,3 +1,6 @@
+/* Aquest programa substitueix les vocals d'una frase per una vocal donada per l'usuari
+ * Autor: Oriol Giner Díaz
+*/
 #include<stdio.h>
 #include<stdlib.h>
 #define N 200

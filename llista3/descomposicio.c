@@ -1,3 +1,6 @@
+/* Aquest programa descomposa un nombre en els seus factors primers
+ * Autor: Oriol Giner Díaz
+*/
 #include <stdio.h>
 #include <math.h>
 int multi(int *n, int p);

@@ -1,5 +1,5 @@
-/* Autor: Oriol Giner Díaz
- *
+/* Aquest programa calcula els divisors d'un nombre
+ * Autor: Oriol Giner Díaz
 */
 #include<stdio.h>
 

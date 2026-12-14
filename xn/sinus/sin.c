@@ -1,3 +1,6 @@
+/* Aquest programa aproxima la funció sinus utilitzant una xarxa neuronal
+ * Autor: Oriol Giner Díaz
+*/
 #include<stdio.h>
 #include<stdlib.h>
 #include<math.h>

@@ -1,3 +1,6 @@
+/* Aquest programa comprova si s'ha aprovat un examen segons la qualificacio
+ * Autor: Oriol Giner Díaz
+*/
 #include <stdio.h>
 
 int main(void) {

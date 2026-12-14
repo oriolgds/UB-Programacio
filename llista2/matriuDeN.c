@@ -1,3 +1,6 @@
+/* Aquest programa imprimeix matrius de n x n omplertes amb el valor n
+ * Autor: Oriol Giner Díaz
+*/
 #include <stdio.h>
 
 int main(void)

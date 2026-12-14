@@ -1,3 +1,6 @@
+/* Aquest programa calcula el percentatge de nombres multiples de tres en un interval
+ * Autor: Oriol Giner Díaz
+*/
 #include <stdio.h>
 #include <math.h>
 int main(void)

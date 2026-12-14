@@ -1,3 +1,6 @@
+/* Aquest programa donats dos nombres i una llista de valors, calcula el maxim i el percentatge de valors majors de la mitjana
+ * Autor: Oriol Giner Díaz
+*/
 #include <stdio.h>
 #include <math.h>
 

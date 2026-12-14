@@ -1,3 +1,6 @@
+/* Aquesta funcio calcula el producte de dues matrius
+ * Autor: Oriol Giner Díaz
+*/
 #include<stdio.h>
 #include<stdlib.h>
 double **prodMat(int filC, int colC, double **c, int filD, int colD, double **d){
