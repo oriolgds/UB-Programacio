@@ -24,13 +24,7 @@ jobs:
         run: python scripts/generate_readme.py
 
       - name: Commit and push if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet README.md; then
-            echo "README.md is up to date."
-          else
-            git add README.md
-            git commit -m "docs: update README index [skip ci]"
-            git push
-          fi
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "docs: update README index [skip ci]"
+          file_pattern: README.md
