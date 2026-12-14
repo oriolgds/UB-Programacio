@@ -13,6 +13,18 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 README_PATH = REPO_ROOT / "README.md"
 
+GITHUB_USER = "oriolgds"
+GITHUB_REPO = "UB-Programacio"
+GITHUB_BRANCH = "main"
+
+
+def file_github_url(rel_path: Path) -> str:
+    """Return the GitHub blob URL for a file."""
+    return (
+        f"https://github.com/{GITHUB_USER}/{GITHUB_REPO}/"
+        f"blob/{GITHUB_BRANCH}/{rel_path.as_posix()}"
+    )
+
 
 def _clean(text: str) -> str:
     """Collapse whitespace and strip leading * / whitespace from a line."""
@@ -104,8 +116,9 @@ def generate_readme() -> str:
         lines.append("| Fitxer | Descripció | Autor |")
         lines.append("|--------|------------|-------|")
         for rel, info in sorted(folders[folder], key=lambda x: x[0].name):
+            url = file_github_url(rel)
             lines.append(
-                f"| `{rel}` | {info['description']} | {info['autor']} |"
+                f"| [{rel}]({url}) | {info['description']} | {info['autor']} |"
             )
         lines.append("")
 
