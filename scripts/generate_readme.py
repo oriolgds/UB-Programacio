@@ -109,18 +109,64 @@ def generate_readme() -> str:
     lines.append("## Estructura per carpetes")
     lines.append("")
 
-    for folder in sorted(folders.keys()):
+    def write_folder_table(folder: str, indent: int = 0) -> None:
+        """Write a table for a folder, recursively including subfolders."""
+        prefix = "  " * indent
         label = folder if folder != "." else "Arrel"
-        lines.append(f"### {label}")
+        lines.append(f"{prefix}### {label}")
         lines.append("")
-        lines.append("| Fitxer | Descripció | Autor |")
-        lines.append("|--------|------------|-------|")
-        for rel, info in sorted(folders[folder], key=lambda x: x[0].name):
+        lines.append(f"{prefix}| Fitxer | Descripció | Autor | Subcarpetes |")
+        lines.append(f"{prefix}|--------|------------|-------|-------------|")
+
+        # Direct files in this folder
+        entries = sorted(
+            [e for e in folders.get(folder, []) if Path(e[0]).parent == Path(folder)],
+            key=lambda x: x[0].name,
+        )
+        for rel, info in entries:
             url = file_github_url(rel)
             lines.append(
-                f"| [{rel}]({url}) | {info['description']} | {info['autor']} |"
+                f"{prefix}| [{rel}]({url}) | {info['description']} | {info['autor']} | |"
             )
+
+        # Subfolder entries (one row per subfolder, with nested table)
+        subfolders = sorted(
+            {
+                f for f in folders.keys()
+                if Path(f).parent == Path(folder) and f != folder
+            }
+        )
+        for subfolder in subfolders:
+            sub_rel = Path(subfolder)
+            sub_entries = sorted(
+                folders[subfolder], key=lambda x: x[0].name
+            )
+            first_file = sub_entries[0][0]
+            url = file_github_url(first_file)
+            sub_label = sub_rel.name
+            lines.append(
+                f"{prefix}| [{sub_label}/]({url}) | "
+                f"Conté {len(sub_entries)} fitxer(s) | | "
+                f"Vegeu a baix |"
+            )
+            # Write nested table
+            write_folder_table(subfolder, indent + 1)
+
         lines.append("")
+
+    # Top-level folders only (folders whose parent is the repo root)
+    all_folder_paths = set(folders.keys())
+    # Add parent folders that contain subfolders but may not have direct files
+    for f in list(folders.keys()):
+        p = Path(f).parent
+        if str(p) != ".":
+            all_folder_paths.add(str(p))
+
+    top_level = sorted(
+        {f for f in all_folder_paths if Path(f).parent == Path(".")}
+    )
+    for folder in top_level:
+        write_folder_table(folder)
 
     lines.append("---")
     lines.append("")
