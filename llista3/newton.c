@@ -1,7 +1,7 @@
-/* Aquest programa calcula el zero de una funció amb el mètode de Newton-Raphson
+/* Aquest programa calcula el zero d'una funció amb el mètode de Newton-Raphson
 La principal novetat
 és que no utilitza bucles,
-si no que utilitza una funció recursiva
+sinó que utilitza una funció recursiva
 Autor: Oriol Giner Díaz
 */
 #include <stdio.h>

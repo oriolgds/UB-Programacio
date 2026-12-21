@@ -1,4 +1,4 @@
-/* Aquest programa descomposa un nombre en els seus factors primers
+/* Aquest programa descompon un nombre en els seus factors primers
  * Autor: Oriol Giner Díaz
 */
 #include <stdio.h>

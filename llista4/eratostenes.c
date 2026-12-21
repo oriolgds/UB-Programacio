@@ -1,4 +1,4 @@
-/* Aquest programa dona els nombres primers menors que 5000 usant el garbell d’Eratostenes
+/* Aquest programa dona els nombres primers menors que 5000 usant el garbell d’Eratòstenes
  * Autor: Oriol Giner Díaz
  */
 #include<stdio.h>

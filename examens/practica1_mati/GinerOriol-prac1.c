@@ -1,4 +1,4 @@
-/* Aquest programa donats dos nombres i una llista de valors, calcula el maxim i el percentatge de valors majors de la mitjana
+/* Aquest programa, donats dos nombres i una llista de valors, calcula el màxim i el percentatge de valors majors que la mitjana
  * Autor: Oriol Giner Díaz
 */
 #include <stdio.h>

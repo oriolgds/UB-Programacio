@@ -1,5 +1,5 @@
-/* Aquest programa descomposa els nombres en factors primers
- * Autor: Oriol Giner
+/* Aquest programa descompon els nombres en factors primers
+ * Autor: Oriol Giner Díaz
  */
 
 #include <stdio.h>

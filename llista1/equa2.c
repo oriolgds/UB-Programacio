@@ -1,5 +1,5 @@
 /* Resol equacions de segon grau donats els coeficients a, b, c
- * Autor: Oriol Giner */
+ * Autor: Oriol Giner Díaz */
 #include<stdio.h>
 #include<math.h>
 int main(void){

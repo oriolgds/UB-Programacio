@@ -1,5 +1,5 @@
 /* Aquest programa calcula un nombre combinatori amb funcions recursives
- (m, n) = m!/(n!*(m-n!))
+ (m, n) = m!/(n!*(m-n)!)
  * Autor : Oriol Giner Díaz
  */
 

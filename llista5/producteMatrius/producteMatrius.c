@@ -1,4 +1,4 @@
-/* Aquesta funcio calcula el producte de dues matrius
+/* Aquesta funció calcula el producte de dues matrius
  * Autor: Oriol Giner Díaz
 */
 #include<stdio.h>

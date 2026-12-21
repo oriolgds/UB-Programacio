@@ -100,11 +100,11 @@ def generate_readme() -> str:
         folders.setdefault(folder, []).append((rel, info))
 
     lines: list[str] = []
-    lines.append("# Índex del Repositori")
+    lines.append("# Índex del repositori")
     lines.append("")
     lines.append("Aquest README és un índex automàtic de tots els fitxers `.c` del repositori,")
-    lines.append("generat per un *GitHub Action* a cada *push*. Els fitxers estan classificats")
-    lines.append("per carpeta i mostren la descripció i l'autor extrets del capçalera de cada codi.")
+    lines.append("generat per una *GitHub Action* a cada *push*. Els fitxers estan classificats")
+    lines.append("per carpeta i mostren la descripció i l'autor extrets de la capçalera de cada codi.")
     lines.append("")
     lines.append("## Estructura per carpetes")
     lines.append("")

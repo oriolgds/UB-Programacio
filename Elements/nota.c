@@ -1,4 +1,4 @@
-/* Aquest programa comprova si s'ha aprovat un examen segons la qualificacio
+/* Aquest programa comprova si s'ha aprovat un examen segons la qualificació
  * Autor: Oriol Giner Díaz
 */
 #include <stdio.h>

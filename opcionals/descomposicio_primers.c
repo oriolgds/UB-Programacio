@@ -1,5 +1,5 @@
-/* Aquest programa descomposa els nombres en factors primers per sempre fins que el nombre introduit es negatiu
- * Autor: Oriol Giner
+/* Aquest programa descompon els nombres en factors primers indefinidament fins que el nombre introduït és negatiu
+ * Autor: Oriol Giner Díaz
  */
 
 #include <stdio.h>
