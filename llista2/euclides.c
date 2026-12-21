@@ -1,4 +1,4 @@
-/* Aquest algorisme calcula mcd utilitzant euclides
+/* Aquest algorisme calcula mcd utilitzant Euclides
  * Autor: Oriol Giner */
 
 #include<stdio.h>
@@ -18,15 +18,5 @@ int main(void){
 	}
 	printf("El mcd és %d\n", b);
 	printf("El mcm és %d\n",(x*y)/b); 
-
-
-
-
-
-
-
-
-
-
 	return 0;
 }

@@ -1,4 +1,4 @@
-/* Aquest programa calcula el perimetre i l'area d'un triangle
+/* Aquest programa calcula el perímetre i l'àrea d'un triangle
 Autor: Oriol Giner Díaz
 */
 #include <stdio.h>

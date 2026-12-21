@@ -1,4 +1,4 @@
-/* Llegeix un enter no nul i compta quants digits són un 3 
+/* Llegeix un enter no nul i compta quants dígits són un 3 
  * Autor: Oriol Giner Díaz */
 #include<stdio.h>
 

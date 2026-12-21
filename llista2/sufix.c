@@ -1,4 +1,4 @@
-/* Aquest programa donats dos enters positius diu si un es sufix de l'altre
+/* Aquest programa donats dos enters positius diu si un és sufix de l'altre
  * Autor: Oriol Giner Díaz
  */
 #include <stdio.h>
