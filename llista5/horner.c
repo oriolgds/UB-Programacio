@@ -1,3 +1,6 @@
+/* Aquesta funció avalua un polinomi de grau n en un punt y usant la regla de Horner
+ * Autor: Oriol Giner Díaz
+ */
 #include<stdio.h>
 #include<stdlib.h>
 #include<math.h>

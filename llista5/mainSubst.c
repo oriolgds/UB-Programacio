@@ -1,3 +1,6 @@
+/* (Incomplet) Aquest programa llegeix un sistema triangular superior d'un fitxer i l'resol per substitució enrere
+ * Autor: Oriol Giner Díaz
+ */
 #include<stdio.h>
 #include<stdlib.h>
 

@@ -1,3 +1,6 @@
+/* Aquest programa llegeix un polinomi i dos valors a i b, i indica si el polinomi pot tenir un zero entre a i b (teorema de Bolzano)
+ * Autor: Oriol Giner Díaz
+ */
 #include<stdio.h>
 #include<stdlib.h>
 #include<math.h>

@@ -1,3 +1,6 @@
+/* Aquest programa calcula el producte d'una matriu tridiagonal per un vector
+ * Autor: Oriol Giner Díaz
+ */
 #include<stdio.h>
 #include<stdlib.h>
 double *prodMatTriVect(int n, double *a, double *b, double *c, double *w);
