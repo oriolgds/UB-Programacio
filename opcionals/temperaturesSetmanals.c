@@ -1,4 +1,4 @@
-/* Aquest programa simula temperatures diàries setmanals i calcula mitjanes, màximes i mínimes
+/* Aquest programa simula temperatures diàries d'una setmana i calcula mitjanes, màximes i mínimes
  * Autor: Oriol Giner Díaz
 */
 /* 36. Llegiu un nombre enter T (nombre de dies).

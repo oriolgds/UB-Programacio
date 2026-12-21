@@ -1,4 +1,4 @@
-/* Aquest programa realitza el producte de dues matrius i calcula AB - BA
+/* Aquest programa calcula el producte de dues matrius i calcula AB - BA
  * Autor: Oriol Giner Díaz
 */
 #include<stdio.h>

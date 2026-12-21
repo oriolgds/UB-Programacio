@@ -1,4 +1,4 @@
-/* Aquest programa descompon els nombres en factors primers indefinidament fins que el nombre introduït és negatiu
+/* Aquest programa descompon els nombres en factors primers indefinidament fins que el nombre introduït sigui negatiu
  * Autor: Oriol Giner Díaz
  */
 

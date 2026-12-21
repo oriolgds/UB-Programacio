@@ -1,4 +1,4 @@
-/* Calcula cos(x) on x és un real utilitzant la sèrie de Taylor
+/* Calcula cos(x), on x és un nombre real, utilitzant la sèrie de Taylor
  * Autor: Oriol Giner Díaz */
 #define M_PI 3.14159265358979323846
 #include <math.h>

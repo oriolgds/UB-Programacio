@@ -1,4 +1,4 @@
-/* Aquest codi defineix una funció que multiplica polinomis i després calcula el polinomi p a una potència k
+/* Aquest codi defineix una funció que multiplica polinomis i després calcula el polinomi p elevat a una potència k
  * Autor: Oriol Giner Díaz
  */
 #include<stdio.h>

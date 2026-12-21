@@ -1,4 +1,4 @@
-/* Aquest codi genera una taula de dues funcions f(x) i g(x) donat un interval tancat i un pas
+/* Aquest codi genera una taula de dues funcions f(x) i g(x) donats un interval tancat i un pas
  Autor: Oriol Giner Díaz
 */
 #include <stdio.h>

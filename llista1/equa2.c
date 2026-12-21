@@ -1,4 +1,4 @@
-/* Resol equacions de segon grau donats els coeficients a, b, c
+/* Resol equacions de segon grau donats els coeficients a, b i c
  * Autor: Oriol Giner Díaz */
 #include<stdio.h>
 #include<math.h>

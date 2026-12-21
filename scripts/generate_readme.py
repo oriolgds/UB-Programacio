@@ -153,7 +153,7 @@ def generate_readme() -> str:
             lines.append(
                 f"{prefix}| [{sub_label}/]({url}) | "
                 f"Conté {count} {fitxer_word} | "
-                f"[Vegeu a baix](#{anchor(subfolder)}) |"
+                f"[Vegeu més avall](#{anchor(subfolder)}) |"
             )
             # Write nested table
             write_folder_table(subfolder, indent + 1)

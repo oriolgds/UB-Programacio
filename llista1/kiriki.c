@@ -1,4 +1,4 @@
-/* Un programa simple per jugar al Kiriki
+/* Un programa simple per jugar al kiriki
  * Autor: Oriol Giner Díaz
 */
 #include<stdio.h>
