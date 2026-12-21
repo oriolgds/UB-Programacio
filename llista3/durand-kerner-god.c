@@ -1,4 +1,4 @@
-/* Aquest programa calcula les arrels d'un polinomi mònic amb el mètode de Durand-Kerner
+/* Aquest programa calcula les arrels d'un polinomi mònic amb el mètode de Durand-Kerner (admet complexes) (aproxima x^3-1)
  * Autor: Oriol Giner Díaz
  */
 #include <stdio.h>
