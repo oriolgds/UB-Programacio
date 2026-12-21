@@ -15,7 +15,7 @@ int main(void)
     }
     r = (i > 0) ? (float)q / i * 100.0f : .0f;
 
-    printf("El percentatge de nombres multiples de tres és de %f%% \n", r);
+    printf("El percentatge de nombres múltiples de tres és de %f%% \n", r);
 
     return 0;
 }

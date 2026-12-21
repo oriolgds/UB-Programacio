@@ -1,5 +1,5 @@
 /* Aquest algorisme calcula mcd utilitzant Euclides
- * Autor: Oriol Giner */
+ * Autor: Oriol Giner Díaz */
 
 #include<stdio.h>
 

@@ -1,5 +1,5 @@
-/* Aquest programa donat 3 nombres reals dona el màxim
- * Autor: Oriol Giner */
+/* Aquest programa, donats 3 nombres reals, dona el màxim
+ * Autor: Oriol Giner Díaz */
 #include<stdio.h>
 
 int main(void){

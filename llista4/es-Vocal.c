@@ -1,4 +1,4 @@
-/* Aquesta funcio comprova si un caracter és vocal o no
+/* Aquesta funció comprova si un caràcter és vocal o no
  * Autor: Oriol Giner Díaz
 */
 #include<stdio.h>

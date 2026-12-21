@@ -1,4 +1,4 @@
-/* Aquest codi omple un vector u de manera que els valors queden ordenats
+/* Aquest codi omple un vector u de manera que els valors quedin ordenats
  * Autor: Oriol Giner Díaz
 */
 #include<stdio.h>

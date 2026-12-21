@@ -1,4 +1,4 @@
-/* Aquest programa aproxima el valor de pi utilitzant el mètode Montecarlo
+/* Aquest programa aproxima el valor de pi utilitzant el mètode de Montecarlo
  * Autor: Oriol Giner Díaz
  */
 #include <stdio.h>

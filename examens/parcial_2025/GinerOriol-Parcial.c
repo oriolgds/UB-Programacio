@@ -1,4 +1,4 @@
-/* Aquest codi comprova una propietat dels nombres enters de 3 xifres amb mínim 2 xifres diferents
+/* Aquest codi comprova una propietat dels nombres enters de 3 xifres amb com a mínim 2 xifres diferents
  * Autor: Oriol Giner Díaz
  */
 #include <stdio.h>
