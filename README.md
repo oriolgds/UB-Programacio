@@ -17,14 +17,14 @@ per carpeta i mostren la descripció i l'autor extrets de la capçalera de cada 
 
 | Fitxer | Descripció | Autor |
 |--------|------------|-------|
-| [parcial_2025/](https://github.com/oriolgds/UB-Programacio/blob/main/examens/parcial_2025/GinerOriol-Parcial.c) | Conté 1 fitxer | [Vegeu a baix](#examens-parcial_2025) |
+| [parcial_2025/](https://github.com/oriolgds/UB-Programacio/blob/main/examens/parcial_2025/GinerOriol-Parcial.c) | Conté 1 fitxer | [Vegeu més avall](#examens-parcial_2025) |
   ### <a id="examens-parcial_2025"></a>examens/parcial_2025
 
   | Fitxer | Descripció | Autor |
   |--------|------------|-------|
-  | [examens/parcial_2025/GinerOriol-Parcial.c](https://github.com/oriolgds/UB-Programacio/blob/main/examens/parcial_2025/GinerOriol-Parcial.c) | Aquest codi comprova una propietat dels nombres enters de 3 xifres amb com a mínim 2 xifres diferents | Oriol Giner Díaz |
+  | [examens/parcial_2025/GinerOriol-Parcial.c](https://github.com/oriolgds/UB-Programacio/blob/main/examens/parcial_2025/GinerOriol-Parcial.c) | Aquest codi comprova una propietat dels nombres enters de 3 xifres amb, com a mínim, 2 xifres diferents | Oriol Giner Díaz |
 
-| [practica1_mati/](https://github.com/oriolgds/UB-Programacio/blob/main/examens/practica1_mati/GinerOriol-prac1.c) | Conté 1 fitxer | [Vegeu a baix](#examens-practica1_mati) |
+| [practica1_mati/](https://github.com/oriolgds/UB-Programacio/blob/main/examens/practica1_mati/GinerOriol-prac1.c) | Conté 1 fitxer | [Vegeu més avall](#examens-practica1_mati) |
   ### <a id="examens-practica1_mati"></a>examens/practica1_mati
 
   | Fitxer | Descripció | Autor |
@@ -36,8 +36,8 @@ per carpeta i mostren la descripció i l'autor extrets de la capçalera de cada 
 
 | Fitxer | Descripció | Autor |
 |--------|------------|-------|
-| [llista1/equa2.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista1/equa2.c) | Resol equacions de segon grau donats els coeficients a, b, c | Oriol Giner Díaz |
-| [llista1/kiriki.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista1/kiriki.c) | Un programa simple per jugar al Kiriki | Oriol Giner Díaz |
+| [llista1/equa2.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista1/equa2.c) | Resol equacions de segon grau donats els coeficients a, b i c | Oriol Giner Díaz |
+| [llista1/kiriki.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista1/kiriki.c) | Un programa simple per jugar al kiriki | Oriol Giner Díaz |
 | [llista1/maxim.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista1/maxim.c) | Aquest programa, donats 3 nombres reals, dona el màxim | Oriol Giner Díaz |
 | [llista1/ordre3.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista1/ordre3.c) | Aquest programa, donats 3 nombres reals, els ordena de menor a major | Oriol Giner Díaz |
 
@@ -46,12 +46,12 @@ per carpeta i mostren la descripció i l'autor extrets de la capçalera de cada 
 | Fitxer | Descripció | Autor |
 |--------|------------|-------|
 | [llista2/digitsSon3.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/digitsSon3.c) | Llegeix un enter no nul i compta quants dígits són un 3 | Oriol Giner Díaz |
-| [llista2/euclides.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/euclides.c) | Aquest algorisme calcula mcd utilitzant Euclides | Oriol Giner Díaz |
-| [llista2/matriuDeN.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/matriuDeN.c) | Aquest programa imprimeix matrius de n x n omplertes amb el valor n | Oriol Giner Díaz |
-| [llista2/mult3Interval.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/mult3Interval.c) | Aquest programa calcula el percentatge de nombres mútiples de tres en un interval | Oriol Giner Díaz |
-| [llista2/pi-Monte.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/pi-Monte.c) | Aquest programa aproxima el valor de pi utilitzant el mètode de Montecarlo | Oriol Giner Díaz |
-| [llista2/serieCos.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/serieCos.c) | Calcula cos(x) on x és un real utilitzant la sèrie de Taylor | Oriol Giner Díaz |
-| [llista2/serieCosTol.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/serieCosTol.c) | Calcula cos(x) on x és un real utilitzant la sèrie de Taylor | Oriol Giner Díaz |
+| [llista2/euclides.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/euclides.c) | Aquest algorisme calcula el mcd utilitzant l'algorisme d'Euclides | Oriol Giner Díaz |
+| [llista2/matriuDeN.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/matriuDeN.c) | Aquest programa imprimeix matrius de n × n omplertes amb el valor n | Oriol Giner Díaz |
+| [llista2/mult3Interval.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/mult3Interval.c) | Aquest programa calcula el percentatge de nombres múltiples de tres en un interval | Oriol Giner Díaz |
+| [llista2/pi-Monte.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/pi-Monte.c) | Aquest programa aproxima el valor de pi utilitzant el mètode de Monte Carlo | Oriol Giner Díaz |
+| [llista2/serieCos.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/serieCos.c) | Calcula cos(x), on x és un nombre real, utilitzant la sèrie de Taylor | Oriol Giner Díaz |
+| [llista2/serieCosTol.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/serieCosTol.c) | Calcula cos(x), on x és un nombre real, utilitzant la sèrie de Taylor | Oriol Giner Díaz |
 | [llista2/successio.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/successio.c) | Aquest programa calcula una successió recursiva i els quocients entre termes consecutius | Oriol Giner Díaz |
 | [llista2/sufix.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista2/sufix.c) | Aquest programa, donats dos enters positius, diu si un és sufix de l'altre | Oriol Giner Díaz |
 
@@ -71,7 +71,7 @@ per carpeta i mostren la descripció i l'autor extrets de la capçalera de cada 
 
 | Fitxer | Descripció | Autor |
 |--------|------------|-------|
-| [llista4/eratostenes.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista4/eratostenes.c) | Aquest programa dona els nombres primers menors que 5000 usant el garbell d’Eratòstenes | Oriol Giner Díaz |
+| [llista4/eratostenes.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista4/eratostenes.c) | Aquest programa dona els nombres primers menors que 5000 usant el garbell d'Eratòstenes | Oriol Giner Díaz |
 | [llista4/es-Vocal.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista4/es-Vocal.c) | Aquesta funció comprova si un caràcter és vocal o no | Oriol Giner Díaz |
 | [llista4/freqEnters.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista4/freqEnters.c) | Aquest programa calcula la freqüència d'enters | Oriol Giner Díaz |
 | [llista4/mitjana20Notes.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista4/mitjana20Notes.c) | Aquest programa calcula el nombre de notes per sota de la mitjana donada una llista de 20 notes | Oriol Giner Díaz |
@@ -89,15 +89,15 @@ per carpeta i mostren la descripció i l'autor extrets de la capçalera de cada 
 | [llista5/normesMatricials.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/normesMatricials.c) | Aquest programa calcula les normes 1 i 2 d'una matriu | Oriol Giner Díaz |
 | [llista5/normesVectorials.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/normesVectorials.c) | Aquest programa calcula les tres normes d'un vector | Oriol Giner Díaz |
 | [llista5/ordenats.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/ordenats.c) | Aquest codi omple un vector u de manera que els valors quedin ordenats | Oriol Giner Díaz |
-| [llista5/prod-pol.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/prod-pol.c) | Aquest codi defineix una funció que multiplica polinomis i després calcula el polinomi p a una potència k | Oriol Giner Díaz |
+| [llista5/prod-pol.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/prod-pol.c) | Aquest codi defineix una funció que multiplica polinomis i després calcula el polinomi p elevat a una potència k | Oriol Giner Díaz |
 | [llista5/tartaglia.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/tartaglia.c) | Aquest programa imprimeix el triangle de Tartaglia (triangle de Pascal) | Oriol Giner Díaz |
 | [llista5/zero.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/zero.c) | Aquest programa llegeix un polinomi i dos valors a i b, i indica si el polinomi pot tenir un zero entre a i b (teorema de Bolzano) | Oriol Giner Díaz |
-| [producteMatrius/](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/producteMatrius/matrius.c) | Conté 2 fitxers | [Vegeu a baix](#llista5-productematrius) |
+| [producteMatrius/](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/producteMatrius/matrius.c) | Conté 2 fitxers | [Vegeu més avall](#llista5-productematrius) |
   ### <a id="llista5-productematrius"></a>llista5/producteMatrius
 
   | Fitxer | Descripció | Autor |
   |--------|------------|-------|
-  | [llista5/producteMatrius/matrius.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/producteMatrius/matrius.c) | Aquest programa realitza el producte de dues matrius i calcula AB - BA | Oriol Giner Díaz |
+  | [llista5/producteMatrius/matrius.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/producteMatrius/matrius.c) | Aquest programa calcula el producte de dues matrius i calcula AB - BA | Oriol Giner Díaz |
   | [llista5/producteMatrius/producteMatrius.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/producteMatrius/producteMatrius.c) | Aquesta funció calcula el producte de dues matrius | Oriol Giner Díaz |
 
 
@@ -105,16 +105,16 @@ per carpeta i mostren la descripció i l'autor extrets de la capçalera de cada 
 
 | Fitxer | Descripció | Autor |
 |--------|------------|-------|
-| [opcionals/descomposicio_primers.c](https://github.com/oriolgds/UB-Programacio/blob/main/opcionals/descomposicio_primers.c) | Aquest programa descompon els nombres en factors primers indefinidament fins que el nombre introduït és negatiu | Oriol Giner Díaz |
+| [opcionals/descomposicio_primers.c](https://github.com/oriolgds/UB-Programacio/blob/main/opcionals/descomposicio_primers.c) | Aquest programa descompon els nombres en factors primers indefinidament fins que el nombre introduït sigui negatiu | Oriol Giner Díaz |
 | [opcionals/descomposicio_primers_argon.c](https://github.com/oriolgds/UB-Programacio/blob/main/opcionals/descomposicio_primers_argon.c) | Aquest programa descompon els nombres en factors primers | Oriol Giner Díaz |
-| [opcionals/taula_funcions.c](https://github.com/oriolgds/UB-Programacio/blob/main/opcionals/taula_funcions.c) | Aquest codi genera una taula de dues funcions f(x) i g(x) donat un interval tancat i un pas | Oriol Giner Díaz |
-| [opcionals/temperaturesSetmanals.c](https://github.com/oriolgds/UB-Programacio/blob/main/opcionals/temperaturesSetmanals.c) | Aquest programa simula temperatures diàries setmanals i calcula mitjanes, màximes i mínimes | Oriol Giner Díaz |
+| [opcionals/taula_funcions.c](https://github.com/oriolgds/UB-Programacio/blob/main/opcionals/taula_funcions.c) | Aquest codi genera una taula de dues funcions f(x) i g(x) donats un interval tancat i un pas | Oriol Giner Díaz |
+| [opcionals/temperaturesSetmanals.c](https://github.com/oriolgds/UB-Programacio/blob/main/opcionals/temperaturesSetmanals.c) | Aquest programa simula temperatures diàries d'una setmana i calcula mitjanes, màximes i mínimes | Oriol Giner Díaz |
 
 ### <a id="xn"></a>xn
 
 | Fitxer | Descripció | Autor |
 |--------|------------|-------|
-| [sinus/](https://github.com/oriolgds/UB-Programacio/blob/main/xn/sinus/sin.c) | Conté 1 fitxer | [Vegeu a baix](#xn-sinus) |
+| [sinus/](https://github.com/oriolgds/UB-Programacio/blob/main/xn/sinus/sin.c) | Conté 1 fitxer | [Vegeu més avall](#xn-sinus) |
   ### <a id="xn-sinus"></a>xn/sinus
 
   | Fitxer | Descripció | Autor |
