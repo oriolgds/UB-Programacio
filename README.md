@@ -84,7 +84,7 @@ per carpeta i mostren la descripció i l'autor extrets de la capçalera de cada 
 |--------|------------|-------|
 | [llista5/enrere.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/enrere.c) | Aquesta funció resol un sistema triangular superior per substitució enrere | Oriol Giner Díaz |
 | [llista5/horner.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/horner.c) | Aquesta funció avalua un polinomi de grau n en un punt y usant la regla de Horner | Oriol Giner Díaz |
-| [llista5/mainSubst.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/mainSubst.c) | (Incomplet) Aquest programa llegeix un sistema triangular superior d'un fitxer i el resol per substitució enrere | Oriol Giner Díaz |
+| [llista5/mainSubst.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/mainSubst.c) | Aquest programa llegeix un sistema triangular superior d'un fitxer i el resol per substitució enrere | Oriol Giner Díaz |
 | [llista5/matrius.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/matrius.c) | Aquest programa calcula el producte d'una matriu tridiagonal per un vector | Oriol Giner Díaz |
 | [llista5/normesMatricials.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/normesMatricials.c) | Aquest programa calcula les normes 1 i 2 d'una matriu | Oriol Giner Díaz |
 | [llista5/normesVectorials.c](https://github.com/oriolgds/UB-Programacio/blob/main/llista5/normesVectorials.c) | Aquest programa calcula les tres normes d'un vector | Oriol Giner Díaz |
